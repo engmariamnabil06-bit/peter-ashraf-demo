@@ -53,3 +53,75 @@ if(t){var total=parseInt(t.dataset.min||'15',10)*60;
   var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.05,rootMargin:'0px 0px -6% 0px'});
   els.forEach(function(e){io.observe(e)});
 })();
+
+/* ===== v2: exam engine + builder ===== */
+(function(){
+  var root=document.getElementById('exam-app'); if(!root||!window.EXAM)return;
+  var data=window.EXAM, qs=data.questions, picked={}, done=false;
+  var list=document.createElement('div');
+  qs.forEach(function(item,i){
+    var box=document.createElement('div'); box.className='qa'; box.dataset.i=i;
+    var h='<span class="qnum">QUESTION '+(i+1)+' / '+qs.length+'</span><div class="q">'+item.q+'</div><div class="opts">';
+    item.opts.forEach(function(o,j){h+='<div class="opt" data-j="'+j+'"><span class="k">'+String.fromCharCode(65+j)+'</span><span>'+o+'</span></div>'});
+    h+='</div><div class="fb"></div>'; box.innerHTML=h;
+    box.querySelectorAll('.opt').forEach(function(op){
+      op.addEventListener('click',function(){ if(done)return;
+        box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('on')});
+        op.classList.add('on'); picked[i]=parseInt(op.dataset.j,10); updateProgress();});
+    });
+    list.appendChild(box);
+  });
+  root.appendChild(list);
+  var bar=document.getElementById('exam-progress');
+  function updateProgress(){var n=Object.keys(picked).length;if(bar)bar.style.width=(n/qs.length*100)+'%'}
+  var submit=document.getElementById('exam-submit'), res=document.getElementById('exam-result'), again=document.getElementById('exam-again');
+  if(submit)submit.addEventListener('click',function(){
+    if(done)return; done=true; var right=0;
+    qs.forEach(function(item,i){
+      var box=list.querySelector('.qa[data-i="'+i+'"]'); box.classList.add('locked');
+      box.querySelectorAll('.opt').forEach(function(op){var j=parseInt(op.dataset.j,10);
+        if(j===item.a)op.classList.add('correct'); else if(picked[i]===j)op.classList.add('wrong');});
+      var fb=box.querySelector('.fb');
+      if(fb){fb.style.display='block';fb.textContent=(picked[i]===item.a?'✓ Correct — ':'✗ Not quite — ')+item.why}
+      if(picked[i]===item.a)right++;
+    });
+    var pct=Math.round(right/qs.length*100);
+    if(res){res.classList.add('show');
+      res.querySelector('.big').textContent=right+' / '+qs.length;
+      res.querySelector('.sub').textContent='Score '+pct+'% — '+(pct>=80?'solid, keep going':pct>=50?'a few units need a second look':'review the unit and try again');
+      var fill=res.querySelector('.bar i'); setTimeout(function(){fill.style.width=pct+'%'},60);
+      res.scrollIntoView({behavior:'smooth',block:'center'});}
+    submit.disabled=true; submit.textContent='Submitted'; submit.style.opacity='.55';
+  });
+  if(again)again.addEventListener('click',function(){location.reload()});
+})();
+(function(){
+  var root=document.getElementById('builder'); if(!root||!window.BUILDER)return;
+  var data=window.BUILDER, state={chap:0,items:[]};
+  var chapBox=document.getElementById('b-chapters'), mainBox=document.getElementById('b-questions'), status=document.getElementById('b-status');
+  data.chapters.forEach(function(c,i){
+    var b=document.createElement('button'); b.className='b-chap'+(i===0?' on':''); b.type='button';
+    b.textContent=c.name+' · '+c.lessons.length+' lessons';
+    b.addEventListener('click',function(){state.chap=i;state.items=[];chapBox.querySelectorAll('.b-chap').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render();if(status)status.textContent=''});
+    chapBox.appendChild(b);
+  });
+  function render(){ mainBox.innerHTML='';
+    if(!state.items.length){mainBox.innerHTML='<div class="note">اختار الوحدة، وبعدين دوس «ولّد الأسئلة».</div>';return}
+    state.items.forEach(function(it,i){
+      var d=document.createElement('div'); d.className='b-q';
+      d.innerHTML='<div class="qt">Q'+(i+1)+'</div><input type="text" value="'+it.q+'">';
+      it.opts.forEach(function(o,j){var row=document.createElement('div');row.className='row';
+        row.innerHTML='<input type="text" value="'+o+'"><span class="ok">'+(j===it.a?'answer ✓':'')+'</span>';d.appendChild(row)});
+      mainBox.appendChild(d);});
+  }
+  var gen=document.getElementById('b-generate');
+  if(gen)gen.addEventListener('click',function(){var c=data.chapters[state.chap];
+    state.items=c.bank.slice(0,data.perExam||4).map(function(x){return {q:x.q,opts:x.opts.slice(),a:x.a}});
+    render(); if(status)status.textContent=state.items.length+' questions generated from «'+c.lessons[0]+'» — review and edit before publishing.';});
+  var pub=document.getElementById('b-publish');
+  if(pub)pub.addEventListener('click',function(){
+    if(!state.items.length){if(status)status.textContent='Generate questions first.';return}
+    if(status)status.textContent='Published ✓ — the exam is live for '+data.chapters[state.chap].name+' students.';
+    pub.textContent='Published ✓'; pub.disabled=true; pub.style.opacity='.6';});
+  render();
+})();
