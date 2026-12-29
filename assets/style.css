@@ -498,3 +498,6 @@ h2{letter-spacing:-.012em}
   .gen-q{padding:16px 0 18px}
   .gen-q .opts{gap:8px}
 }
+/* word card without the IPA line: keep the spacing calm */
+.wordcard .pos{margin:12px 0 0}
+.wordcard .mean{margin-top:14px}
