@@ -454,3 +454,47 @@ h2{letter-spacing:-.012em}
 .gen-q .opt{transition:background 200ms,border-color 200ms,transform 160ms}
 .gen-q .opt:hover{background:var(--sky-2);border-color:var(--blue);transform:translateX(2px)}
 @media (prefers-reduced-motion:reduce){#gen-questions.flash{animation:none}.gen-q .opt:hover{transform:none}}
+
+/* ============ about ============ */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.about-id{display:flex;align-items:center;gap:20px}
+.about-id img{height:clamp(140px,14vw,190px);width:auto;filter:drop-shadow(0 18px 30px rgba(7,34,58,.18))}
+.about-id h2{font-size:clamp(24px,2.8vw,34px);margin-top:6px;line-height:1.18}
+.about-lead{font-family:var(--serif);font-size:clamp(19px,2vw,24px);line-height:1.55;color:var(--navy)}
+.about-body p+p{margin-top:14px;font-size:16.5px;color:#41607A}
+.about-note{font-size:13px;color:var(--muted);letter-spacing:.01em}
+@media(max-width:860px){.about{grid-template-columns:1fr}.about-id{gap:16px}.about-id img{height:120px}}
+/* ============ packages ============ */
+.pk{position:relative;overflow:hidden}
+.pk::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0%,rgba(46,127,174,.22),transparent 55%);pointer-events:none}
+.pkgrid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.pkcard{background:rgba(234,244,250,.05);border:1px solid rgba(234,244,250,.16);border-radius:16px;padding:22px;display:flex;flex-direction:column;transition:transform 260ms,border-color 260ms,background 260ms}
+.pkcard:hover{transform:translateY(-4px);border-color:rgba(143,198,232,.45);background:rgba(234,244,250,.08)}
+.pk-n{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#8FC6E8}
+.pkcard h3{font-size:19px;margin-top:8px;color:#fff;line-height:1.25}
+.pk-sub{font-size:13.5px;line-height:1.75;color:rgba(234,244,250,.66);margin-top:8px}
+.pk-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.pk-list li{position:relative;padding-inline-start:20px;font-size:13.5px;color:#DCEBF5}
+.pk-list li::before{content:"";position:absolute;inset-inline-start:0;top:7px;width:9px;height:9px;border-radius:50%;border:1.5px solid #8FC6E8}
+.pk-price{margin-top:auto;padding-top:18px}
+.pk-price::after{content:"";display:block;height:1px;background:rgba(234,244,250,.18);border-radius:2px}
+@media(max-width:1020px){.pkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pkgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pkcard:hover{transform:none}}
+
+/* ============ breathing room: generator cards off the edges ============ */
+.gen{gap:clamp(22px,3vw,36px)}
+.gen-in,.gen-out{padding:clamp(20px,2.2vw,30px)}
+#gen-questions{padding-inline:2px}
+.gen-q{padding:18px 0 20px}
+.gen-q .q{margin-bottom:2px}
+@media(max-width:700px){
+  .wrap{padding:0 20px}
+  .gen-in,.gen-out{padding:18px 16px;border-radius:14px}
+  .gen-out{margin-bottom:6px}
+  #gen-text{padding:12px}
+}
+@media(max-width:560px){
+  .gen-q{padding:16px 0 18px}
+  .gen-q .opts{gap:8px}
+}
