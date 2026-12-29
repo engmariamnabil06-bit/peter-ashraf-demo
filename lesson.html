@@ -48,7 +48,7 @@
     <div class="vwrap">
       <div class="vhead">
         <span class="eyebrow">Lesson video</span>
-        <span class="vbadge" id="vBadge">Stops at 0:12 for a question</span>
+        <span class="vbadge" id="vBadge">Stops at 0:26 for a question</span>
       </div>
       <div class="vstage">
         <video id="lessonVideo" src="assets/lesson-demo.mp4" poster="assets/lesson-demo-poster.jpg" controls preload="metadata" playsinline></video>
@@ -79,7 +79,7 @@
       fb=document.getElementById('vGateFb'), back=document.getElementById('vBack'),
       badge=document.getElementById('vBadge');
   if(!v||!gate)return;
-  var STOP=12, passed=false;
+  var STOP=26, passed=false;
   function show(){
     if(passed)return;
     v.pause(); gate.hidden=false;
