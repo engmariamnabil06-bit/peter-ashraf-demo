@@ -602,3 +602,10 @@ h2{letter-spacing:-.012em}
   .hero-in>div:first-child>.lede{order:6;margin-top:14px}
   .hero-in>div:first-child>.hero-cta{order:7;margin-top:18px}
 }
+/* mobile hero: compact portrait so the copy and buttons stay close */
+@media(max-width:700px){
+  .hero-fig2{margin:10px 0 0}
+  .hero-fig2 img{height:clamp(200px,52vw,250px)}
+  .hero-in>div:first-child>.lede{order:6;margin-top:12px}
+  .hero-in>div:first-child>.hero-cta{order:7;margin-top:16px}
+}
