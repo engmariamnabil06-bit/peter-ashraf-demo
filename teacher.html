@@ -156,7 +156,7 @@ ever — Present Perfect</textarea>
 
   function render(qs,data){
     out.innerHTML='';
-    if(!qs.length){out.innerHTML='<p class="gen-empty">Nothing to build questions from yet. Add words under a "Words" line and sentences under a "Sentences" line.</p>';meta.textContent='';return}
+    if(!qs.length){out.innerHTML='<p class="gen-empty">Nothing to build questions from yet. Put words under a line that says <b>Words</b> (word \u2014 meaning) and sentences under a line that says <b>Sentences</b> (one sentence per line).</p>';meta.textContent='';return}
     var answered=0,correct=0;
     var head=document.createElement('div');
     head.className='gen-score';head.id='gen-score';
@@ -193,13 +193,26 @@ ever — Present Perfect</textarea>
     meta.textContent=qs.length+' questions from '+data.words.length+' words · '+data.sents.length+' sentences · '+data.markers.length+' markers';
   }
 
+  var btnRun=document.getElementById('gen-run');
   function run(){
-    var data=parse(ta.value);
-    badge.textContent=data.words.length+' words · '+data.sents.length+' sentences · '+data.markers.length+' markers';
-    status.textContent='Read from the lesson text. No question bank.';
-    render(build(data),data);
+    btnRun.disabled=true; btnRun.textContent='Generating\u2026';
+    status.textContent='Reading the lesson text\u2026';
+    setTimeout(function(){
+      var data=parse(ta.value);
+      badge.textContent=data.words.length+' words \u00b7 '+data.sents.length+' sentences \u00b7 '+data.markers.length+' markers';
+      var qs=build(data);
+      render(qs,data);
+      if(qs.length){
+        status.textContent=qs.length+' questions generated from the lesson text \u2014 nothing from a bank.';
+        out.classList.remove('flash'); void out.offsetWidth; out.classList.add('flash');
+        out.scrollIntoView({behavior:'smooth',block:'nearest'});
+      }else{
+        status.textContent='I found '+data.words.length+' word(s) and '+data.sents.length+' sentence(s). I need at least 3 words and 3 sentences to write an exam \u2014 add a few lines and press again.';
+      }
+      btnRun.disabled=false; btnRun.textContent='Generate the exam';
+    },140);
   }
-  document.getElementById('gen-run').addEventListener('click',run);
+  btnRun.addEventListener('click',run);
   document.getElementById('gen-reset').addEventListener('click',run);
   ta.addEventListener('input',function(){
     var d=parse(ta.value);
