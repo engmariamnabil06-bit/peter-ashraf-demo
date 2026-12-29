@@ -50,13 +50,17 @@ if(t){var total=parseInt(t.dataset.min||'15',10)*60;
   var els=document.querySelectorAll('section, .card, .step, .qtype, .wordcard');
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){return}
   els.forEach(function(e){e.classList.add('reveal')});
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.05,rootMargin:'0px 0px -6% 0px'});
+  var fired=false;
+  var io=new IntersectionObserver(function(en){fired=true;en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.05,rootMargin:'0px 0px -6% 0px'});
   els.forEach(function(e){
     var r=e.getBoundingClientRect();
     if(r.top<window.innerHeight*0.96){e.classList.add('in')}else{io.observe(e)}
   });
-  // failsafe: nothing on the page may stay invisible
-  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},1600);
+  // failsafe: if the observer never fired, nothing may stay invisible - reveal what is in view
+  setTimeout(function(){
+    if(fired)return;
+    els.forEach(function(e){if(e.getBoundingClientRect().top<window.innerHeight*.98)e.classList.add('in')});
+  },2500);
 })();
 
 /* ===== v2: exam engine + builder ===== */
