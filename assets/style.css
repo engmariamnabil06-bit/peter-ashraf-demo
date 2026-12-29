@@ -588,3 +588,17 @@ h2{letter-spacing:-.012em}
 @media(max-width:700px){
   .ft-rows a,.ft-credit a,.ft-id a{min-height:42px;display:inline-flex;align-items:center}
 }
+/* mobile hero: his face comes right after the headline, before the buttons */
+@media(max-width:960px){
+  .hero-in{display:flex;flex-direction:column;gap:0;align-items:stretch}
+  .hero-in>div:first-child{display:contents}
+  .hero-in>div:first-child>.eyebrow{order:1}
+  .hero-in>div:first-child>.word{order:2}
+  .hero-in>div:first-child>h1{order:3}
+  .hero-in>div:first-child>.tw{order:4}
+  .hero-fig2{order:5;margin:16px 0 2px;min-height:0}
+  .hero-fig2 img{height:clamp(230px,60vw,300px)}
+  .hero-fig2 .tag{inset-inline-start:6px;bottom:6%}
+  .hero-in>div:first-child>.lede{order:6;margin-top:14px}
+  .hero-in>div:first-child>.hero-cta{order:7;margin-top:18px}
+}
