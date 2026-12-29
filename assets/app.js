@@ -132,3 +132,29 @@ if(t){var total=parseInt(t.dataset.min||'15',10)*60;
     pub.textContent='Published ✓'; pub.disabled=true; pub.style.opacity='.6';});
   render();
 })();
+
+// hero typewriter: his method, typed then erased
+(function(){
+  var line=document.querySelector('.tw-i'); if(!line)return;
+  var cur=document.querySelector('.tw-cur');
+  var lines=[
+    "A real foundation, from letters and sounds up.",
+    "Words and expressions people actually say.",
+    "Grammar understood before it is memorised.",
+    "Training on the shape of the exam."
+  ];
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){line.textContent=lines[0];return}
+  var i=0,pos=0,del=false;
+  function step(){
+    var s=lines[i];
+    if(!del){
+      pos++; line.textContent=s.slice(0,pos);
+      if(pos===s.length){del=true; return setTimeout(step,1900)}
+      return setTimeout(step,44+Math.random()*26);
+    }
+    pos--; line.textContent=s.slice(0,pos);
+    if(pos===0){del=false;i=(i+1)%lines.length;return setTimeout(step,340)}
+    return setTimeout(step,20);
+  }
+  line.textContent=''; setTimeout(step,650);
+})();
