@@ -609,3 +609,12 @@ h2{letter-spacing:-.012em}
   .hero-in>div:first-child>.lede{order:6;margin-top:12px}
   .hero-in>div:first-child>.hero-cta{order:7;margin-top:16px}
 }
+/* mobile hero: rings hug the portrait so a compact photo still reads strong */
+@media(max-width:700px){
+  .hero-fig2 img{height:clamp(215px,56vw,265px)}
+  .hero-fig2 .orb{width:64%}
+  .hero-fig2 .orb.b{width:46%}
+  .hero-fig2 .glow{width:60%}
+  .hero-fig2 .gshadow{width:46%}
+  .hero-fig2 .tag{font-size:11px;padding:6px 13px;bottom:2%;inset-inline-start:0}
+}
