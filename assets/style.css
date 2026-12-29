@@ -396,3 +396,5 @@ section{position:relative}
 .vnote{font-size:12.5px;color:var(--muted);margin-top:12px}
 .fb-ref{display:inline-block;margin-inline-start:6px;font-weight:700;color:var(--blue);border-bottom:1px solid rgba(46,127,174,.35)}
 .fb-ref:hover{color:var(--navy)}
+
+@media(min-width:961px){.gen-in{position:sticky;top:96px}}

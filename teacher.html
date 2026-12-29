@@ -146,6 +146,8 @@ ever — Present Perfect</textarea>
       }else{
         var tenses=uniq(data.markers.map(function(x){return x.v}));
         if(tenses.length<2)return;
+        ['Present Continuous','Future Simple','Past Continuous'].forEach(function(t){
+          if(tenses.length<4&&tenses.indexOf(t)<0)tenses.push(t)});
         var opts2=shuffle(tenses,r).slice(0,4);
         qs.push({t:'Tense marker',q:'Which tense goes with &laquo;'+m.k+'&raquo;?',opts:opts2,a:opts2.indexOf(m.v),why:'&laquo;'+m.k+'&raquo; takes '+m.v,ref:'lesson.html#markers',refLabel:'The tense-marker note'});
       }
