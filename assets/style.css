@@ -585,3 +585,6 @@ h2{letter-spacing:-.012em}
   .ft-legal a{padding:6px 0}
   .ft-links a{padding:16px 0}
 }
+@media(max-width:700px){
+  .ft-rows a,.ft-credit a,.ft-id a{min-height:42px;display:inline-flex;align-items:center}
+}
