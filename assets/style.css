@@ -575,3 +575,13 @@ h2{letter-spacing:-.012em}
 .grid>.reveal.in:nth-child(3),.journey>.reveal.in:nth-child(3),.steps>.reveal.in:nth-child(3){transition-delay:260ms}
 .grid>.reveal.in:nth-child(4),.journey>.reveal.in:nth-child(4),.steps>.reveal.in:nth-child(4){transition-delay:390ms}
 .steps>.reveal.in:nth-child(5){transition-delay:520ms}
+/* mobile: comfortable touch targets */
+@media(max-width:700px){
+  .wdots{gap:12px}
+  .wdots button{width:11px;height:11px;position:relative}
+  .wdots button.on{width:24px}
+  .wdots button::after{content:"";position:absolute;inset:-12px;border-radius:50%}
+  .ft-contact a,.ft-planet,.ft-legal a,.ft-social a,.ft-ico{min-height:42px;display:inline-flex;align-items:center}
+  .ft-legal a{padding:6px 0}
+  .ft-links a{padding:16px 0}
+}
