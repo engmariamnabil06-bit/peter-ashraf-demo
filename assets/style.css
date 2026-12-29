@@ -523,3 +523,9 @@ h2{letter-spacing:-.012em}
 @media(max-width:860px){.vshow{grid-template-columns:1fr}.vposter img{aspect-ratio:16/9}}
 @media (prefers-reduced-motion:reduce){.vposter:hover,.vrow:hover{transform:none}.vposter:hover img{transform:none}}
 .about-id img{-webkit-mask-image:linear-gradient(#000 86%,transparent 100%);mask-image:linear-gradient(#000 86%,transparent 100%)}
+/* poster: play button off the title text, gentler scrim */
+.vposter::after{background:linear-gradient(180deg,rgba(6,29,49,.02) 35%,rgba(6,29,49,.86) 100%)}
+.vplay{inset:auto 22px 22px auto;width:58px;height:58px;margin:0;background:rgba(255,255,255,.95)}
+.vplay svg{width:24px;height:24px}
+.vcap{padding:18px 20px 92px}
+@media(max-width:560px){.vplay{width:50px;height:50px;inset:auto 16px 16px auto}.vcap{padding:16px 16px 78px}.vcap b{font-size:17px}.vcap span{font-size:12.5px}}
