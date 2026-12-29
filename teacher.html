@@ -1,74 +1,245 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teacher dashboard — Mr. Peter Ashraf</title>
-<link rel="icon" href="assets/face.jpg">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/site.webmanifest">
 <link rel="stylesheet" href="assets/style.css?v=2">
 
 </head>
 <body id="top">
-<div class="demo">نسخة تجريبية من <b>إديوكوفا</b> — صفحة نموذجية لمستر بيتر أشرف، اتعملت لعرض الفكرة ولسه مش منشورة باسمه.</div>
+<div class="demo">A demo build by <b>Edukova</b> . A sample page for Mr. Peter Ashraf, made to show the idea and not yet published in his name.</div>
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span><b>Mr. Peter Ashraf</b><span>English · أسيوط</span></span></a>
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span><b>Mr. Peter Ashraf</b><span>English · Assiut</span></span></a>
     <nav class="nav-links">
-      <a href="#method">طريقة الحصة</a>
-      <a href="#word">كلمة الدرس</a>
-      <a href="#exam">شكل الامتحان</a>
-      <a href="#voice">الحصة صوت</a>
-      <a href="teacher.html">لوحة المدرس</a>
-      <a href="exam.html">امتحان</a>
+      <a href="index.html#method">How a lesson runs</a>
+      <a href="index.html#videos">Videos &amp; notes</a>
+      <a href="index.html#word">Word of the lesson</a>
+      <a href="exam.html">Exam</a>
+      <a href="teacher.html">Teacher dashboard</a>
     </nav>
-    <a class="btn btn-navy" href="login.html">دخول الطلبة</a>
+    <a class="btn btn-navy" href="login.html">Student sign-in</a>
   </div>
 </header>
-<section style="padding-top:44px">
+<section style="padding-top:44px" id="ai">
   <div class="wrap">
+    <div class="tbar">
+      <img src="assets/peter-avatar.png" alt="Mr. Peter Ashraf" width="56" height="56" decoding="async">
+      <div><b>Mr. Peter Ashraf</b><span>Signed in as the teacher &middot; Unit 05 &middot; Grammar</span></div>
+    </div>
     <div class="sec-head" style="margin-bottom:22px">
       <span class="eyebrow">Teacher dashboard</span>
-      <h2>Build an exam from a lesson</h2>
-      <p>Pick the unit, generate questions from the lesson content, edit the wording, then publish — it goes live for the students.</p>
+      <h2>An exam out of his own lesson</h2>
+      <p>The lesson text goes in and the questions come out of it: its words, its own sentences and its tense markers. He edits the wording, then publishes it to the students.</p>
     </div>
-    <div class="builder" id="builder">
-      <aside class="b-side"><h4>Units</h4><div id="b-chapters"></div></aside>
-      <div class="b-main">
-        <div id="b-questions"></div>
-        <div class="b-actions">
-          <button class="btn btn-sky" id="b-generate" type="button">ولّد الأسئلة من الدرس</button>
-          <button class="btn btn-navy" id="b-publish" type="button">Publish exam</button>
-          <span class="b-status" id="b-status"></span>
+    <div class="gen">
+      <div class="gen-in">
+        <div class="gen-head"><span>Lesson text</span><span class="gen-badge" id="gen-count">reading&hellip;</span></div>
+        <textarea id="gen-text" spellcheck="false" aria-label="Lesson text">Words
+resilience — the ability to come back stronger after something hard
+accurate — right in the details
+improve — to come out better than before
+
+Sentences
+I visited Cairo in 2019.
+I have visited Cairo.
+She has never eaten sushi.
+We have lived here since 2020.
+He has just finished his work.
+They arrived yesterday.
+
+Tense markers
+yesterday — Past Simple
+last week — Past Simple
+just — Present Perfect
+already — Present Perfect
+since — Present Perfect
+yet — Present Perfect
+ever — Present Perfect</textarea>
+        <div class="gen-actions">
+          <button class="btn btn-navy" id="gen-run" type="button">Generate the exam</button>
+          <button class="btn btn-line" id="gen-reset" type="button">Clear answers</button>
         </div>
+        <p class="gen-status" id="gen-status">Read from the lesson text. No question bank.</p>
+      </div>
+      <div class="gen-out">
+        <div class="gen-outhead"><b id="gen-title">Generated exam</b><span id="gen-meta"></span></div>
+        <div id="gen-questions"></div>
       </div>
     </div>
-    <div class="note" style="margin-top:20px">Questions come from a bank tied to the lesson content — the same flow once the platform runs on his own material.</div>
+    <div class="note" style="margin-top:20px">Every question above is built from the box on the left: change a word or a sentence and the questions change with it.</div>
   </div>
 </section>
-<script>window.BUILDER={"chapters": [{"name": "Unit 05 · Grammar", "lessons": ["Present Perfect", "Past Simple"], "bank": [{"q": "She ______ to school every day.", "opts": ["goes", "go", "going", "gone"], "a": 0}, {"q": "I ______ my homework yesterday.", "opts": ["did", "have done", "do", "doing"], "a": 0}, {"q": "He ______ just finished his work.", "opts": ["has", "have", "is", "was"], "a": 0}, {"q": "They ______ in Cairo since 2019.", "opts": ["have lived", "live", "lived", "are living"], "a": 0}]}, {"name": "Unit 04 · Words", "lessons": ["Lesson vocabulary", "Word building"], "bank": [{"q": "Choose the correct meaning of «improve».", "opts": ["يحسّن", "يكسر", "يبيع", "ينسى"], "a": 0}, {"q": "The noun from «decide» is ______.", "opts": ["decision", "decisive", "decided", "deciding"], "a": 0}, {"q": "Choose the correct collocation: ______ a decision.", "opts": ["make", "do", "take", "give"], "a": 0}, {"q": "Opposite of «increase» is ______.", "opts": ["decrease", "improve", "arrive", "agree"], "a": 0}]}, {"name": "Unit 06 · Reading", "lessons": ["Passage questions", "Find the mistake"], "bank": [{"q": "Find the mistake: «She don't like coffee.»", "opts": ["don't → doesn't", "She → Her", "like → likes", "coffee → coffees"], "a": 0}, {"q": "Choose the correct sentence.", "opts": ["I have never eaten sushi.", "I never have ate sushi.", "I never ate have sushi.", "I have never ate sushi."], "a": 0}, {"q": "The word «ancient» is closest in meaning to ______.", "opts": ["very old", "very fast", "very small", "very new"], "a": 0}, {"q": "Choose the correct question: ______ you finished?", "opts": ["Have", "Has", "Are", "Do"], "a": 0}]}], "perExam": 4};</script>
-<footer class="sf" id="site-footer">
-  <div class="sf-wrap">
-    <div class="sf-grid">
-      <div class="sf-left">
-        <div class="sf-id"><span class="sf-face"><img src="assets/face.jpg" alt="Mr. Peter Ashraf"></span><span class="sf-nm"><b>Mr. Peter Ashraf</b><span>English Teacher · أسيوط · شارع الهلالى</span></span></div>
-        <div class="sf-credit">
-          <div class="sf-powered">Powered by <a href="https://edukova-ten.vercel.app" target="_blank" rel="noopener"><img src="assets/edukova.png" alt="">Edukova</a></div>
-          <div class="sf-built">Built by <a href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener">Mariam Nabil Awad <span aria-hidden="true">↗</span></a></div>
+<script>
+(function(){
+  var ta=document.getElementById('gen-text');
+  if(!ta)return;
+  var out=document.getElementById('gen-questions'),
+      meta=document.getElementById('gen-meta'),
+      badge=document.getElementById('gen-count'),
+      status=document.getElementById('gen-status');
+
+  function parse(text){
+    var words=[],sents=[],markers=[],mode='';
+    text.split(/\r?\n/).forEach(function(raw){
+      var line=raw.trim(); if(!line)return;
+      var low=line.toLowerCase().replace(/:$/,'');
+      if(low==='words'||low==='vocabulary'){mode='w';return}
+      if(low==='sentences'||low==='examples'){mode='s';return}
+      if(low==='tense markers'||low==='markers'){mode='m';return}
+      var m=line.match(/^(.+?)\s+[\u2014\u2013-]\s+(.+)$/);
+      if(m&&mode!=='s'){
+        var k=m[1].trim(), v=m[2].trim();
+        if(mode==='m'){markers.push({k:k.toLowerCase(),v:v});return}
+        if(mode==='w'||/[^.]$/.test(line)){words.push({w:k,d:v});return}
+      }
+      if(/[.!?]$/.test(line)&&line.split(/\s+/).length>=4){sents.push(line)}
+    });
+    return {words:words,sents:sents,markers:markers};
+  }
+  function rnd(seed){var x=seed;return function(){x=(x*9301+49297)%233280;return x/233280}}
+  function shuffle(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function uniq(a){var seen={},o=[];a.forEach(function(x){var k=String(x).toLowerCase();if(!seen[k]){seen[k]=1;o.push(x)}});return o}
+
+  function build(data){
+    var r=rnd(7), qs=[], pool=[];
+    data.words.forEach(function(w){pool.push(w.w)});
+    data.sents.forEach(function(s){s.replace(/[A-Za-z']+/g,function(x){if(x.length>3)pool.push(x)})});
+    pool=uniq(pool);
+
+    // 1. word meaning
+    data.words.forEach(function(w){
+      var others=shuffle(data.words.filter(function(x){return x.w!==w.w}).map(function(x){return x.d}),r).slice(0,3);
+      if(others.length<2)return;
+      var opts=shuffle([w.d].concat(others),r);
+      qs.push({t:'Word meaning',q:'What does &laquo;'+w.w+'&raquo; mean?',opts:opts,a:opts.indexOf(w.d),why:'&laquo;'+w.w+'&raquo; means: '+w.d,ref:'index.html#word',refLabel:'The word of the lesson'});
+    });
+
+    // 2. cloze on a key word of the lesson's own sentences
+    shuffle(data.sents,r).slice(0,3).forEach(function(s){
+      var cands=s.replace(/[^A-Za-z' ]/g,'').split(/\s+/).filter(function(x){return x.length>4});
+      if(!cands.length)return;
+      var key=cands.reduce(function(a,b){return b.length>a.length?b:a});
+      var distract=shuffle(pool.filter(function(x){return x.toLowerCase()!==key.toLowerCase()}),r).slice(0,3);
+      if(distract.length<2)return;
+      var masked=s.replace(new RegExp('\\b'+key+'\\b'),'______');
+      var opts=shuffle([key].concat(distract),r);
+      qs.push({t:'From the sentence',q:masked,opts:opts,a:opts.indexOf(key),why:'The lesson says: &laquo;'+s+'&raquo;',ref:'lesson.html#table',refLabel:'The examples table'});
+    });
+
+    // 3. tense marker in its own sentence, else the tense it takes
+    data.markers.forEach(function(m){
+      var host=null;
+      data.sents.forEach(function(s){if(!host&&new RegExp('\\b'+m.k+'\\b','i').test(s))host=s});
+      if(host){
+        var masked=host.replace(new RegExp('\\b'+m.k+'\\b','i'),'______');
+        var others=shuffle(uniq(data.markers.filter(function(x){return x.k!==m.k}).map(function(x){return x.k})),r).slice(0,3);
+        if(others.length<2)return;
+        var opts=shuffle([m.k].concat(others),r);
+        qs.push({t:'Tense marker',q:masked,opts:opts,a:opts.indexOf(m.k),why:'&laquo;'+m.k+'&raquo; takes '+m.v,ref:'lesson.html#markers',refLabel:'The tense-marker note'});
+      }else{
+        var tenses=uniq(data.markers.map(function(x){return x.v}));
+        if(tenses.length<2)return;
+        var opts2=shuffle(tenses,r).slice(0,4);
+        qs.push({t:'Tense marker',q:'Which tense goes with &laquo;'+m.k+'&raquo;?',opts:opts2,a:opts2.indexOf(m.v),why:'&laquo;'+m.k+'&raquo; takes '+m.v,ref:'lesson.html#markers',refLabel:'The tense-marker note'});
+      }
+    });
+    return qs.slice(0,10);
+  }
+
+  function render(qs,data){
+    out.innerHTML='';
+    if(!qs.length){out.innerHTML='<p class="gen-empty">Nothing to build questions from yet. Add words under a "Words" line and sentences under a "Sentences" line.</p>';meta.textContent='';return}
+    var answered=0,correct=0;
+    var head=document.createElement('div');
+    head.className='gen-score';head.id='gen-score';
+    head.textContent='0 / '+qs.length+' answered';
+    out.appendChild(head);
+    qs.forEach(function(item,i){
+      var card=document.createElement('div');card.className='qa gen-q';
+      var n=document.createElement('div');n.className='gen-q-n';n.textContent=(i+1)+' · '+item.t;
+      var q=document.createElement('div');q.className='q';q.innerHTML=item.q;
+      var opts=document.createElement('div');opts.className='opts';
+      item.opts.forEach(function(o,k){
+        var el=document.createElement('div');el.className='opt';
+        var kk=document.createElement('span');kk.className='k';kk.textContent='ABCD'[k]||'?';
+        el.appendChild(kk);el.appendChild(document.createTextNode(' '+o));
+        el.addEventListener('click',function(){
+          if(card.dataset.done==='1')return;
+          card.dataset.done='1';answered++;
+          var ok=(k===item.a);
+          if(ok)correct++;
+          el.classList.add(ok?'correct':'wrong');
+          if(!ok){var all=opts.querySelectorAll('.opt');if(all[item.a])all[item.a].classList.add('correct')}
+          var fb=document.createElement('div');fb.className='fb mini';fb.style.cssText='margin-top:10px;font-weight:700;color:#164E77';
+          var wrongOpt=item.opts[k];
+          fb.innerHTML=(ok?'Correct ✓ — ':'Your answer &laquo;'+wrongOpt+'&raquo; is not the one. ')+item.why+
+            ' <a class="fb-ref" href="'+(item.ref||'lesson.html#table')+'">'+(item.refLabel||'Where the lesson explains it')+' &rarr;</a>';
+          card.appendChild(fb);
+          document.getElementById('gen-score').textContent=answered+' / '+qs.length+' answered · '+correct+' correct';
+        });
+        opts.appendChild(el);
+      });
+      card.appendChild(n);card.appendChild(q);card.appendChild(opts);
+      out.appendChild(card);
+    });
+    meta.textContent=qs.length+' questions from '+data.words.length+' words · '+data.sents.length+' sentences · '+data.markers.length+' markers';
+  }
+
+  function run(){
+    var data=parse(ta.value);
+    badge.textContent=data.words.length+' words · '+data.sents.length+' sentences · '+data.markers.length+' markers';
+    status.textContent='Read from the lesson text. No question bank.';
+    render(build(data),data);
+  }
+  document.getElementById('gen-run').addEventListener('click',run);
+  document.getElementById('gen-reset').addEventListener('click',run);
+  ta.addEventListener('input',function(){
+    var d=parse(ta.value);
+    badge.textContent=d.words.length+' words · '+d.sents.length+' sentences · '+d.markers.length+' markers';
+  });
+  run();
+})();
+</script>
+
+<footer class="ft" id="site-footer">
+  <div class="ft-glow"></div>
+  <div class="wrap">
+    <div class="ft-in">
+      <div class="ft-brandcol">
+        <div class="ft-id">
+          <img class="ft-face" src="assets/peter-cut.png" alt="Mr. Peter Ashraf" width="44" height="64" decoding="async">
+          <b class="ft-wordmark">Peter Ashraf</b>
         </div>
-        <div class="sf-follow"><span class="sf-flabel">تابعه على</span><div class="sf-icos"><a class="sf-ico" href="https://www.facebook.com/108275072179400" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8.5h3V5h-3a3.8 3.8 0 0 0-3.8 3.8v2.4H8v3.4h2.7V21h3.5v-6.4h3l.6-3.4h-3.6V9.1c0-.4.2-.6.8-.6z" fill="currentColor" stroke="none"/></svg></a><a class="sf-ico" href="tel:01009560993" aria-label="هاتف" title="هاتف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg></a></div></div>
-        <div class="sf-support">
-          <b class="sf-stitle">تواصل مع مستر بيتر</b>
-          <div class="sf-srow"><span class="sf-sico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg></span><span class="sf-stext"><span class="sf-slabel">واتساب / اتصال</span><a class="sf-svalue" href="tel:01009560993">01009560993</a></span></div>
-          <div class="sf-srow"><span class="sf-sico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg></span><span class="sf-stext"><span class="sf-slabel">رقم تاني</span><a class="sf-svalue" href="tel:01275137505">01275137505</a></span></div>
-          <div class="sf-srow"><span class="sf-sico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="sf-stext"><span class="sf-slabel">المكان</span><span class="sf-svalue">شارع الهلالى — أسيوط</span></span></div>
+        <p class="ft-tag">English Teacher &middot; Assiut &middot; El-Hilaly St.</p>
+        <div class="ft-credit">
+          <a class="ft-planet" href="https://edukova-ten.vercel.app" target="_blank" rel="noopener"><img class="ek-mark" src="assets/edukova-mark.svg" alt="" width="38" height="26">Powered by Edukova</a>
+          <a class="ft-name" href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener">Built by Mariam Nabil Awad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
+        <div class="ft-h">Contact</div>
+        <ul class="ft-rows">
+          <li><div class="ft-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg><div><span class="lbl">Call / WhatsApp</span><span class="val"><a href="tel:01009560993">0100 956 0993</a></span></div></div></li>
+          <li><div class="ft-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg><div><span class="lbl">Second number</span><span class="val"><a href="tel:01275137505">0127 513 7505</a></span></div></div></li>
+          <li><div class="ft-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><span class="lbl">Location</span><span class="val"><span>El-Hilaly St. &middot; Assiut</span></span></div></div></li>
+          <li><div class="ft-row"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg><div><span class="lbl">Page</span><span class="val"><a href="https://www.facebook.com/108275072179400" target="_blank" rel="noopener">Mr. Peter Ashraf on Facebook</a></span></div></div></li>
+        </ul>
       </div>
-      <nav class="sf-right" aria-label="روابط المنصة">
-        <span class="sf-rtitle">المنصة</span>
-        <a class="sf-lrow" href="course.html">الكورسات</a><a class="sf-lrow" href="lesson.html">درس نموذجي</a><a class="sf-lrow" href="exam.html">الامتحان</a><a class="sf-lrow" href="login.html">تسجيل الدخول</a><a class="sf-lrow" href="privacy.html">سياسة الخصوصية</a><a class="sf-lrow" href="terms.html">الشروط والأحكام</a>
-      </nav>
+      <div class="ft-cols">
+        <div class="ft-col"><div class="ft-h2">Platform</div><ul class="ft-links"><li><a href="course.html">Courses</a></li><li><a href="lesson.html">Sample lesson</a></li><li><a href="exam.html">Exam</a></li><li><a href="teacher.html">Teacher dashboard</a></li><li><a href="login.html">Student sign-in</a></li></ul></div>
+        <div class="ft-col"><div class="ft-h2">About</div><ul class="ft-links"><li><a href="index.html#method">How a lesson runs</a></li><li><a href="index.html#videos">Videos &amp; notes</a></li><li><a href="index.html#ai">AI exam from the lesson</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms &amp; conditions</a></li></ul></div>
+      </div>
     </div>
-    <div class="sf-legal">© 2026 Mr. Peter Ashraf. كل الحقوق محفوظة.<a class="sf-top" href="#top">لأعلى الصفحة ↑</a></div>
+    <div class="ft-word" aria-hidden="true">Peter Ashraf</div>
+    <div class="ft-bot">
+      <span>&copy; 2026 Mr. Peter Ashraf &middot; English, Assiut.</span>
+      <div class="ft-legal"><a href="https://www.facebook.com/108275072179400" target="_blank" rel="noopener">Facebook</a><a href="#top">Back to top &uarr;</a></div>
+    </div>
   </div>
 </footer>
 <script src="assets/app.js"></script>

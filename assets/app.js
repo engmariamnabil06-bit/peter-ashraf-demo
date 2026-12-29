@@ -51,7 +51,12 @@ if(t){var total=parseInt(t.dataset.min||'15',10)*60;
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){return}
   els.forEach(function(e){e.classList.add('reveal')});
   var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.05,rootMargin:'0px 0px -6% 0px'});
-  els.forEach(function(e){io.observe(e)});
+  els.forEach(function(e){
+    var r=e.getBoundingClientRect();
+    if(r.top<window.innerHeight*0.96){e.classList.add('in')}else{io.observe(e)}
+  });
+  // failsafe: nothing on the page may stay invisible
+  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},1600);
 })();
 
 /* ===== v2: exam engine + builder ===== */
@@ -82,7 +87,9 @@ if(t){var total=parseInt(t.dataset.min||'15',10)*60;
       box.querySelectorAll('.opt').forEach(function(op){var j=parseInt(op.dataset.j,10);
         if(j===item.a)op.classList.add('correct'); else if(picked[i]===j)op.classList.add('wrong');});
       var fb=box.querySelector('.fb');
-      if(fb){fb.style.display='block';fb.textContent=(picked[i]===item.a?'✓ Correct — ':'✗ Not quite — ')+item.why}
+      if(fb){fb.style.display='block';
+        fb.innerHTML=(picked[i]===item.a?'✓ Correct — ':'✗ Not this one — ')+item.why+
+          ' <a class="fb-ref" href="'+(item.ref||'lesson.html#table')+'">'+(item.refLabel||'Where the lesson explains it')+' &rarr;</a>'}
       if(picked[i]===item.a)right++;
     });
     var pct=Math.round(right/qs.length*100);
